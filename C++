@@ -1,0 +1,67 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    int choice, type, size;
+    char texture;
+
+    cout << "[ 13 ] Самостоятельная работа | E+" << endl;
+    cout << "Тема: [ FOR ]" << endl;
+    cout << "Продолжение программы “Геометрические фигуры”." << endl;
+    cout << "[ + ] Программа - “Геометрические фигуры”" << endl;
+    cout << "[ 1 ] Линия" << endl;
+    cout << "[ 2 ] Квадрат" << endl;
+    cout << "[ + ] Выберите фигуру: ";
+    cin >> choice;
+
+   
+    if (choice == 2) {
+   
+#ifdef _WIN32
+        system("cls");
+#else
+        system("clear");
+#endif
+
+        cout << "[ + ] Фигура: “Квадрат”" << endl;
+
+        
+        cout << "[ 1 ] Заполненный" << endl;
+        cout << "[ 2 ] Пустой" << endl;
+        cout << "[ + ] Выберите тип: ";
+        cin >> type;
+
+       
+        cout << "[ + ] Размер: ";
+        cin >> size;
+
+        cout << "[ + ] Текстура: ";
+        cin >> texture;
+
+      
+        cout << "[ + ] Результат:" << endl;
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+               
+                if (type == 1) {
+                    cout << texture << "   ";
+                }
+           
+                else if (type == 2) {
+                    if (i == 0 || i == size - 1 || j == 0 || j == size - 1) {
+                        cout << texture << "   ";
+                    }
+                    else {
+                        cout << "    ";
+                    }
+                }
+            }
+            cout << endl;
+        }
+    }
+
+    return 0;
+}
